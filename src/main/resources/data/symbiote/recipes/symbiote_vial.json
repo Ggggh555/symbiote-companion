@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:slime_ball" },
+    { "item": "minecraft:black_dye" },
+    { "item": "minecraft:fermented_spider_eye" }
+  ],
+  "result": {
+    "item": "symbiote:symbiote_vial",
+    "count": 1
+  }
+}
