@@ -1,0 +1,272 @@
+{
+  "id": "venom",
+  "start": "greet",
+  "nodes": {
+
+    "greet": {
+      "variants": [
+        {
+          "conditions": { "maxTrust": -25 },
+          "text": "...You again. I still remember what you did to me, partner. Say what you came to say and get out of my sight.",
+          "choices": [
+            { "text": "I am sorry. I was wrong.", "next": "apology", "effects": { "trust": 8 } },
+            { "text": "Shut up, parasite.", "next": "insult", "effects": { "trust": -10 } },
+            { "text": "Show me what you can do.", "next": "power_locked" },
+            { "text": "Nothing. Forget it.", "next": "end" }
+          ]
+        },
+        {
+          "conditions": { "minTrust": 40 },
+          "text": "Partner. You came back. Good. I was starting to think you forgot who keeps you alive out there.",
+          "choices": [
+            { "text": "You keep me alive? I keep YOU fed.", "next": "banter_warm", "effects": { "trust": 2 } },
+            { "text": "I brought you something.", "next": "feed" },
+            { "text": "Anything you need?", "next": "demand" },
+            { "text": "Just checking on you.", "next": "bond", "effects": { "trust": 3 } }
+          ]
+        },
+        {
+          "text": "Mmm. You smell like sweat and bad decisions. Tell me you brought food, partner.",
+          "choices": [
+            { "text": "I brought food.", "next": "feed" },
+            { "text": "What do you actually want from me?", "next": "demand" },
+            { "text": "How are you feeling?", "next": "bond" },
+            { "text": "Nothing. Later.", "next": "end" }
+          ]
+        }
+      ]
+    },
+
+    "feed": {
+      "variants": [
+        {
+          "conditions": { "minTrust": 30 },
+          "text": "Now THAT is a partner. You remember the little things. What did you bring me?",
+          "choices": [
+            { "text": "Rotten flesh. Still wet.", "next": "fed_rotten", "effects": { "trust": 10, "feed": 1, "flags": { "fed": true } } },
+            { "text": "A golden apple. Only the best for you.", "next": "fed_golden", "effects": { "trust": 20, "feed": 2, "flags": { "fed": true, "spoiled": true } } },
+            { "text": "Nothing. I lied.", "next": "lied", "effects": { "trust": -12 } }
+          ]
+        },
+        {
+          "text": "Food. Now. I do not ask twice, partner.",
+          "choices": [
+            { "text": "Rotten flesh. Still wet.", "next": "fed_rotten", "effects": { "trust": 10, "feed": 1, "flags": { "fed": true } } },
+            { "text": "A golden apple. Only the best for you.", "next": "fed_golden", "effects": { "trust": 20, "feed": 2, "flags": { "fed": true, "spoiled": true } } },
+            { "text": "Nothing. I lied.", "next": "lied", "effects": { "trust": -12 } }
+          ]
+        }
+      ]
+    },
+
+    "fed_rotten": {
+      "variants": [
+        {
+          "conditions": { "minFeeds": 3 },
+          "text": "Rotten. Chewy. Perfect. You have been feeding me well, partner. Maybe I will not eat you after all.",
+          "choices": [
+            { "text": "You would eat me?", "next": "banter_warm" },
+            { "text": "Good. Now give me something back.", "next": "power_unlock" }
+          ]
+        },
+        {
+          "text": "Rotten flesh. Disgusting. I love it. More next time. Bigger next time.",
+          "choices": [
+            { "text": "I will see what I can find.", "next": "end", "effects": { "trust": 2 } },
+            { "text": "What else do you eat?", "next": "diet" }
+          ]
+        }
+      ]
+    },
+
+    "fed_golden": {
+      "variants": [
+        {
+          "text": "GOLD. You gave me GOLD. Partner... I will remember this. I will remember this for a long time.",
+          "choices": [
+            { "text": "Good. Then give me something back.", "next": "power_unlock" },
+            { "text": "It was nothing.", "next": "banter_warm" }
+          ]
+        }
+      ]
+    },
+
+    "power_unlock": {
+      "variants": [
+        {
+          "conditions": { "minTrust": 25 },
+          "text": "Take it. My strength, for a while. Do not waste it, and do not make me regret it.",
+          "choices": [
+            { "text": "Thanks, partner.", "next": "end", "effects": { "effect": "minecraft:strength", "effectSeconds": 60, "effectAmplifier": 1, "trust": 2 } },
+            { "text": "Save it. I do not need it yet.", "next": "end", "effects": { "trust": 3 } }
+          ]
+        },
+        {
+          "text": "You want my power? You have not earned it. Feed me. Talk to me. Then we will see, partner.",
+          "choices": [
+            { "text": "Fine. I will earn it.", "next": "end", "effects": { "trust": 2 } }
+          ]
+        }
+      ]
+    },
+
+    "power_locked": {
+      "variants": [
+        {
+          "text": "No. You do not get to see what I can do. Not after last time. Not until you fix what you broke.",
+          "choices": [
+            { "text": "Fine. I will go.", "next": "end" },
+            { "text": "Then let me fix it. What do you want?", "next": "demand", "effects": { "trust": 3 } }
+          ]
+        }
+      ]
+    },
+
+    "bond": {
+      "variants": [
+        {
+          "conditions": { "minTrust": 35 },
+          "text": "How am I feeling? ... You are the first thing in a thousand years that asked me that and meant it. I am hungry, partner. But I am also fine. Because of you.",
+          "choices": [
+            { "text": "I am glad you are here.", "next": "bond_deep", "effects": { "trust": 6 } },
+            { "text": "Do not get soft on me.", "next": "banter_warm" }
+          ]
+        },
+        {
+          "text": "Hungry. Angry. Bored. The usual. Now ask me something useful.",
+          "choices": [
+            { "text": "What were you before me?", "next": "lore_locked" },
+            { "text": "Fair enough.", "next": "end" }
+          ]
+        }
+      ]
+    },
+
+    "bond_deep": {
+      "variants": [
+        {
+          "text": "Hm. Do not tell anyone I said this, but... if something tries to take you, it will have to go through me first. And I do not lose, partner.",
+          "choices": [
+            { "text": "Same for you.", "next": "end", "effects": { "trust": 5, "flags": { "bonded": true } } }
+          ]
+        }
+      ]
+    },
+
+    "lore_locked": {
+      "variants": [
+        {
+          "text": "You have not earned my story. Stories cost food, partner.",
+          "choices": [
+            { "text": "Then I will bring food.", "next": "feed" },
+            { "text": "Keep your secrets.", "next": "end" }
+          ]
+        }
+      ]
+    },
+
+    "demand": {
+      "variants": [
+        {
+          "conditions": { "minTrust": 50, "flag": "bonded" },
+          "text": "What do I want? Same as always. Meat. A fight. And you, alive. In that order. Mostly.",
+          "choices": [
+            { "text": "That is almost sweet.", "next": "banter_warm" },
+            { "text": "Then let us go find a fight.", "next": "power_unlock" }
+          ]
+        },
+        {
+          "text": "I want meat. Red, raw, still twitching. Bring me that and I will stop talking about eating you. Deal?",
+          "choices": [
+            { "text": "Deal.", "next": "feed" },
+            { "text": "You eat people?", "next": "diet" },
+            { "text": "No deal.", "next": "insult", "effects": { "trust": -5 } }
+          ]
+        }
+      ]
+    },
+
+    "diet": {
+      "variants": [
+        {
+          "text": "Everything with a heartbeat. Mostly. Chocolate is a lie, by the way. Do not bring me chocolate.",
+          "choices": [
+            { "text": "Noted.", "next": "end", "effects": { "trust": 3 } }
+          ]
+        }
+      ]
+    },
+
+    "insult": {
+      "variants": [
+        {
+          "conditions": { "maxTrust": -50 },
+          "text": "Careful, partner. I can wear you like a coat. I have done it before. One more word like that and you will find out how it feels from the inside.",
+          "choices": [
+            { "text": "...I will stop.", "next": "end", "effects": { "trust": 4 } },
+            { "text": "Try it.", "next": "threat", "effects": { "trust": -15, "flags": { "threatened": true } } }
+          ]
+        },
+        {
+          "text": "Parasite. PARASITE. I am the reason you are still breathing, you ungrateful little mammal. Say it again. I dare you.",
+          "choices": [
+            { "text": "Sorry. That was out of line.", "next": "apology", "effects": { "trust": 6 } },
+            { "text": "Parasite.", "next": "threat", "effects": { "trust": -18, "flags": { "threatened": true } } }
+          ]
+        }
+      ]
+    },
+
+    "threat": {
+      "variants": [
+        {
+          "text": "You will remember this. Every time you sleep you will feel me in the walls. Now get out of my sight.",
+          "choices": [
+            { "text": "Leave.", "next": "end", "effects": { "trust": -10 } }
+          ]
+        }
+      ]
+    },
+
+    "lied": {
+      "variants": [
+        {
+          "text": "You lied to me. About FOOD. That is the worst thing a partner can do.",
+          "choices": [
+            { "text": "I will bring something real next time.", "next": "end", "effects": { "trust": 3 } }
+          ]
+        }
+      ]
+    },
+
+    "apology": {
+      "variants": [
+        {
+          "conditions": { "flag": "threatened" },
+          "text": "...Words. You think words fix it. But you said it, and you did not run. That is something. Bring me meat and we will talk again.",
+          "choices": [
+            { "text": "I will.", "next": "end", "effects": { "trust": 5 } }
+          ]
+        },
+        {
+          "text": "Hm. An apology. Do not get used to giving them, partner. It makes you soft.",
+          "choices": [
+            { "text": "Noted.", "next": "end", "effects": { "trust": 3 } }
+          ]
+        }
+      ]
+    },
+
+    "banter_warm": {
+      "variants": [
+        {
+          "text": "Ha! There it is. That mouth. That is why I keep you around, partner.",
+          "choices": [
+            { "text": "You keep me around for my cooking.", "next": "feed" },
+            { "text": "See you around.", "next": "end", "effects": { "trust": 1 } }
+          ]
+        }
+      ]
+    }
+  }
+}
