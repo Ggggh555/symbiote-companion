@@ -1,0 +1,7 @@
+{
+  "item.symbiote.symbiote_vial": "Symbiote Vial",
+  "item.symbiote.symbiote_vial.desc": "Bond a symbiote, then right-click to talk to it.",
+  "entity.symbiote.symbiote": "Symbiote",
+  "gui.symbiote.dialogue": "Symbiote",
+  "gui.symbiote.trust": "Trust"
+}
